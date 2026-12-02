@@ -1,1 +1,1 @@
-frontend is only needed also the js cannot sort processes yet
+can now sort processes. only needs frontend
