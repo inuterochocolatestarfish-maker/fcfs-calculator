@@ -13,50 +13,50 @@ function finalAnswer() {
 		gcProcesses = document.getElementById("gcProcesses"), gcTimes = document.getElementById("gcTimes");
 	const ATValues = (AT.value.split(" ")).map(item => parseInt(item, 10)), BTValues = (BT.value.split(" ")).map(item => parseInt(item, 10));
 	const ATlen = ATValues.length, BTlen = BTValues.length;
-	if (!ATValues.includes(NaN) && !BTValues.includes(NaN) && ATlen === BTlen) {
+	if (!ATValues.includes(NaN) && !BTValues.includes(NaN) && ATlen === BTlen && !BTValues.includes(0)) {
 		eoOutput.textContent = "";
 		gcProcesses.textContent = "";
 		gcTimes.textContent = "";
 		const tableRows = table.rows.length;
 		for (let d = tableRows - 1; d > 0; d--) table.deleteRow(d);
-		const processNum = [], CTValues = [], TATValues = [], WTValues = [], gantt = [];
-		CTValues.push(ATValues[0]);
-		gantt.push(ATValues[0])
+		const CTValues = [], TATValues = [], WTValues = [], gantt = [], ganttProcessNum = [], processes = [];
+		for (let i = 0; i < ATlen; i++) {
+			const process = {
+				p: "P"+Number(i+1),
+				pAT: ATValues[i],
+				pBT: BTValues[i]
+			}
+			processes.push(process);
+		}
+		processes.sort((at1,at2)=>at1.pAT-at2.pAT);
+		CTValues.push(processes[0].pAT);
+		gantt.push(processes[0].pAT)
 		for (let i = 0; i < ATlen; i++) {
 			let j = i + 1, end = "→", ctfin;
-			if (ATValues[i] > CTValues[i] || i===0) {
-				ctfin=ATValues[i] + BTValues[i];
+			if (processes[i].pAT > CTValues[i] || i===0) {
+				ctfin=processes[i].pAT + processes[i].pBT;
 					if (i>0) {
-						processNum.push("__");
-						gantt.push(ATValues[i]);
+						ganttProcessNum.push("__");
+						gantt.push(processes[i].pAT);
 					}
 			} else {
-				ctfin=CTValues[i]+BTValues[i];
+				ctfin=CTValues[i]+processes[i].pBT;
 			}
-			processNum.push("P"+Number(i+1));
+			ganttProcessNum.push(processes[i].p);
 			CTValues.push(ctfin);
 			gantt.push(ctfin);
-			TATValues.push(CTValues[j] - ATValues[i]);
-			WTValues.push(TATValues[i] - BTValues[i]);
+			TATValues.push(CTValues[j] - processes[i].pAT);
+			WTValues.push(TATValues[i] - processes[i].pBT);
 			if (i === ATlen - 1) end = " ";
-			eoOutput.textContent += "P"+Number(i+1) + end;
-			/*
-			SORT PROCESSES BY THEIR AT
-			const process = [{
-				p: processNum[i],
-				p_at: ATValues[i],
-				p_bt: BTValues[i]
-			}]
-			process.sort((at1,at2)=>at1.p_at-at2.p_at);
-			console.log(process);*/
+			eoOutput.textContent += processes[i].p + end;
 			//output
 			const row = table.insertRow(-1);
 			let displayProcesses = row.insertCell(0);
-			displayProcesses.textContent = "P" + Number(i + 1);
+			displayProcesses.textContent = processes[i].p;
 			let displayAT = row.insertCell(1);
-			displayAT.textContent = ATValues[i];
+			displayAT.textContent = processes[i].pAT;
 			let displayBT = row.insertCell(2);
-			displayBT.textContent = BTValues[i];
+			displayBT.textContent = processes[i].pBT;
 			let displayCT = row.insertCell(3);
 			displayCT.textContent = CTValues[j];
 			let displayTAT = row.insertCell(4);
@@ -64,7 +64,7 @@ function finalAnswer() {
 			let displayWT = row.insertCell(5);
 			displayWT.textContent = WTValues[i];
 		}
-		for (let i=0;i<processNum.length;i++) gcProcesses.textContent += processNum[i] + spaces;
+		for (let i=0;i<ganttProcessNum.length;i++) gcProcesses.textContent += ganttProcessNum[i] + spaces;
 		for (let i=0;i<gantt.length;i++) gcTimes.textContent += gantt[i] + spaces;
 	} else alert("Invalid input");
 }
