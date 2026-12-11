@@ -2,6 +2,50 @@ const calculate = document.getElementById("calculateBtn"), table = document.getE
 	spaces = "\u00A0\u00A0\u00A0\u00A0\u00A0", onlyInputs = ['0','1','2','3','4','5','6','7','8','9',' ','Backspace','Tab'];
 calculate.addEventListener('click', finalAnswer);
 
+const matrixCanvas = document.getElementById("matrix");
+const matrixContext = matrixCanvas.getContext("2d");
+const matrixCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const matrixFontSize = 18;
+let matrixColumns = [];
+
+function resizeMatrix() {
+	const ratio = window.devicePixelRatio || 1;
+	matrixCanvas.width = window.innerWidth * ratio;
+	matrixCanvas.height = window.innerHeight * ratio;
+	matrixCanvas.style.width = window.innerWidth + "px";
+	matrixCanvas.style.height = window.innerHeight + "px";
+	matrixContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+	const columnCount = Math.ceil(window.innerWidth / matrixFontSize);
+	matrixColumns = Array.from({ length: columnCount }, () =>
+		-Math.floor(Math.random() * (window.innerHeight / matrixFontSize))
+	);
+}
+
+function drawMatrix() {
+	matrixContext.fillStyle = "rgba(0, 0, 0, 0.08)";
+	matrixContext.fillRect(0, 0, window.innerWidth, window.innerHeight);
+	matrixContext.fillStyle = "#20d760";
+	matrixContext.font = `${matrixFontSize}px monospace`;
+
+	matrixColumns.forEach((dropRow, column) => {
+		const character = matrixCharacters[Math.floor(Math.random() * matrixCharacters.length)];
+		const x = column * matrixFontSize;
+		const y = dropRow * matrixFontSize;
+		matrixContext.fillText(character, x, y);
+
+		if (y > window.innerHeight && Math.random() > 0.975) {
+			matrixColumns[column] = 0;
+		} else {
+			matrixColumns[column] = dropRow + 1;
+		}
+	});
+}
+
+resizeMatrix();
+window.addEventListener("resize", resizeMatrix);
+setInterval(drawMatrix, 50);
+
 inputs.forEach((input) => {
 	input.addEventListener('keydown', (event) => {
 		if (!onlyInputs.includes(event.key)) event.preventDefault();
@@ -10,7 +54,8 @@ inputs.forEach((input) => {
 
 function finalAnswer() {
 	const AT = document.getElementById("AT"), BT = document.getElementById("BT"), eoOutput = document.getElementById("eoOutput"),
-		gcProcesses = document.getElementById("gcProcesses"), gcTimes = document.getElementById("gcTimes");
+		gcProcesses = document.getElementById("gcProcesses"), gcTimes = document.getElementById("gcTimes"),
+		avgTAT = document.getElementById("avgTAT"), avgWT = document.getElementById("avgWT");
 	const ATValues = (AT.value.split(" ")).map(item => parseInt(item, 10)), BTValues = (BT.value.split(" ")).map(item => parseInt(item, 10));
 	const ATlen = ATValues.length, BTlen = BTValues.length;
 	if (!ATValues.includes(NaN) && !BTValues.includes(NaN) && ATlen === BTlen && !BTValues.includes(0)) {
@@ -64,7 +109,30 @@ function finalAnswer() {
 			let displayWT = row.insertCell(5);
 			displayWT.textContent = WTValues[i];
 		}
-		for (let i=0;i<ganttProcessNum.length;i++) gcProcesses.textContent += ganttProcessNum[i] + spaces;
-		for (let i=0;i<gantt.length;i++) gcTimes.textContent += gantt[i] + spaces;
+		avgTAT.textContent = `Average TAT: ${(TATValues.reduce((sum, value) => sum + value, 0) / TATValues.length).toFixed(2)}`;
+		avgWT.textContent = `Average WT: ${(WTValues.reduce((sum, value) => sum + value, 0) / WTValues.length).toFixed(2)}`;
+		ganttProcessNum.forEach((processName, index) => {
+			const segment = document.createElement("div");
+			const duration = gantt[index + 1] - gantt[index];
+			segment.className = processName === "__" ? "gantt-block gantt-idle" : "gantt-block";
+			segment.textContent = processName === "__" ? "Idle" : processName;
+			segment.style.flexGrow = String(duration);
+			gcProcesses.appendChild(segment);
+		});
+
+		const chartStart = gantt[0];
+		const chartEnd = gantt[gantt.length - 1];
+		const totalDuration = chartEnd - chartStart;
+
+		gantt.forEach((time, index) => {
+			const label = document.createElement("span");
+			label.className = "gantt-time";
+			label.textContent = time;
+			label.style.left = `${((time - chartStart) / totalDuration) * 100}%`;
+
+			if (index === 0) label.classList.add("gantt-time-start");
+			if (index === gantt.length - 1) label.classList.add("gantt-time-end");
+			gcTimes.appendChild(label);
+		});
 	} else alert("Invalid input");
 }
