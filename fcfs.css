@@ -60,14 +60,6 @@ h1 {
   text-shadow: 0 0 10px rgba(30, 214, 60, 15);
   white-space: nowrap;
 }
-.inputs {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 70px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
 label[for="AT"] {
   position: absolute;
   top: 70px;
