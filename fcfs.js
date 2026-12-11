@@ -4,8 +4,8 @@ calculate.addEventListener('click', finalAnswer);
 
 const matrixCanvas = document.getElementById("matrix");
 const matrixContext = matrixCanvas.getContext("2d");
-const matrixCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-const matrixFontSize = 18;
+const matrixCharacters = "01";
+const matrixFontSize = 30;
 let matrixColumns = [];
 
 function resizeMatrix() {
@@ -58,7 +58,10 @@ function finalAnswer() {
 		avgTAT = document.getElementById("avgTAT"), avgWT = document.getElementById("avgWT");
 	const ATValues = (AT.value.split(" ")).map(item => parseInt(item, 10)), BTValues = (BT.value.split(" ")).map(item => parseInt(item, 10));
 	const ATlen = ATValues.length, BTlen = BTValues.length;
-	if (!ATValues.includes(NaN) && !BTValues.includes(NaN) && ATlen === BTlen && !BTValues.includes(0)) {
+	if (ATValues.includes(NaN) || BTValues.includes(NaN)) alert("Contains invalid character"); 
+	else if (!(ATlen === BTlen)) alert("AT and BT must be equal in length");
+	else if (BTValues.includes(0)) alert("BT cannot be zero"); 
+	else {
 		eoOutput.textContent = "";
 		gcProcesses.textContent = "";
 		gcTimes.textContent = "";
@@ -134,5 +137,5 @@ function finalAnswer() {
 			if (index === gantt.length - 1) label.classList.add("gantt-time-end");
 			gcTimes.appendChild(label);
 		});
-	} else alert("Invalid input");
+	}
 }
