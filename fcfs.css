@@ -22,8 +22,6 @@ html, body {
   background: var(--bg);
   color: var(--text);
   font-family: 'Share Tech Mono', 'Courier New', monospace;
-  overflow-x: hidden;
-  overflow-y: auto;
 }
 #matrix {
   position: fixed;
@@ -41,6 +39,9 @@ html, body {
   width: min(1000px, 100vw);
   min-height: 600px;
   margin: 50px auto;
+  padding-top: 160px;
+  padding-bottom: 30px;
+  box-sizing: border-box;
   background-color: rgba(12, 24, 16, 0.72);
   border: 2px solid var(--gantt-border);
   border-radius: 10px;
@@ -130,21 +131,14 @@ button[id="calculateBtn"] {
   cursor: pointer;
 }
 #fcfsTable {
-  position: absolute;
   font-family: "Share Tech Mono", monospace;
-  top: 210px;
-  left: 50%;
-  margin: 30px 0 0;
-  transform: translateX(-50%);
+  margin: auto;
   color: black;
   border-collapse: collapse;
   background: var(--panel);
-  
 }
-
 #fcfsTable th,
 #fcfsTable td {
-  top: 50px;
   border: 1px solid var(--dark-border);
   padding: 10px 40px;
   text-align: center;
@@ -153,7 +147,6 @@ button[id="calculateBtn"] {
   font-size: 1rem;
   font-weight: bold;
 }
-
 #fcfsTable th {
   background: var(--header);
   color: var(--text);
@@ -161,13 +154,10 @@ button[id="calculateBtn"] {
   text-transform: uppercase;
 }
 .ExecuOrder {
-  position: absolute;
-  top: 400px;
-  left: 50%;
+  position: relative;
   width: max-content;
   max-width: 90vw;
-  margin: 0;
-  transform: translateX(-50%);
+  margin: 30px auto 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -203,14 +193,12 @@ h2 {
   border: 2px solid rgba(0, 0, 0, 0.15);
 }
 .GanttChart {
-  position: absolute;
-  top: 450px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: min(700px, 90%);
+  margin: 30px auto 0;
 }
 .GanttChart h2 {
   margin: 0 0 10px;
@@ -272,17 +260,14 @@ h2 {
   display: none;
 }  
 .avg {
-  position: absolute;
-  top: 560px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 28px;
   width: max-content;
   max-width: 90%;
-  margin: 0;
+  margin: 30px auto 0;
   color: var(--green);
   font-family: "Share Tech Mono", monospace;
   font-size: 1rem;
