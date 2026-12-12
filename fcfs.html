@@ -19,11 +19,15 @@
         <label for="BT">Enter Burst Time:</label>
         <input id="BT"></input> <br>
         <button id="calculateBtn">Calculate</button>
+		<div class="AnsTable" id="AnsTable">
+            <table border =1  id="fcfsTable">
+                <tr width="300" height="30"> <th>Process</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th></tr>
+            </table>
+        </div>
         <div class="ExecuOrder" id="ExecOrder">
             <h2>Execution Order:</h2>
             <p id="eoOutput"></p>
         </div>
-
         <div class="GanttChart" id="GanttChart">
 	    <h2>Gantt Chart:</h2>
 	    <div class="gantt-chart" aria-label="Gantt chart">
@@ -35,12 +39,6 @@
             <span id="avgTAT">Average TAT: --</span>
             <span id="avgWT">Average WT: --</span>
         </div>
-        </div>
-
-        <div class="AnsTable" id="AnsTable">
-            <table border =1  id="fcfsTable">
-                <tr width="300" height="30"> <th>Process</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th></tr>
-            </table>
-        </div>
+    </div>
 </body>
 </html>
