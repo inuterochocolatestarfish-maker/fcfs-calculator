@@ -1,1 +1,1 @@
-can now sort processes. only needs frontend
+frontend done, just needs finishing touches
