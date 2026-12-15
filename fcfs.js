@@ -61,8 +61,10 @@ function finalAnswer() {
 		avgTAT = document.getElementById("avgTAT"), avgWT = document.getElementById("avgWT");
 	const ATValues = (AT.value.split(" ")).map(item => parseInt(item, 10)), BTValues = (BT.value.split(" ")).map(item => parseInt(item, 10));
 	const ATlen = ATValues.length, BTlen = BTValues.length;
-	if (ATValues.includes(NaN)) alert("Contains invalid character in AT"); 
-	if (BTValues.includes(NaN)) alert("Contains invalid character in BT");
+	if (ATValues.includes(NaN) || BTValues.includes(NaN)) { 
+		if (ATValues.includes(NaN)) alert("Contains invalid character in AT"); 
+		if (BTValues.includes(NaN)) alert("Contains invalid character in BT");
+	}
 	else if (!(ATlen === BTlen)) {
 		let timediff, lendiff;
 		if (ATlen > BTlen) { 
